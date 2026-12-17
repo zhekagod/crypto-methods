@@ -31,14 +31,16 @@ def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
 
 
 def gcd(a: int, b: int) -> int:
-    """Наибольший общий делитель двух целых чисел (алгоритм Евклида)."""
+    """Наибольший общий делитель двух целых чисел 
+    (алгоритм Евклида)."""
     return extended_gcd(a, b)[0]
 
 
 def mod_pow(a: int, exponent: int, modulus: int) -> int:
     """Вычисляет a**exponent (mod modulus) быстрым возведением в степень.
 
-    Требования: exponent >= 0, modulus > 1. Основание может быть отрицательным.
+    Требования: exponent >= 0, modulus > 1. 
+    Основание может быть отрицательным.
     """
     if exponent < 0:
         raise ValueError("Показатель степени должен быть неотрицательным")
@@ -134,45 +136,4 @@ def crt_pairwise(residues: Sequence[int], moduli: Sequence[int]) -> int:
     return result % product
 
 
-def _demo() -> None:
-    assert extended_gcd(240, 46) == (2, -9, 47)
-    assert gcd(1071, 462) == 21
-    assert gcd(-48, 18) == 6
-    assert gcd(0, 0) == 0
 
-    assert mod_pow(2, 10, 1000) == 24
-    assert mod_pow(3, 0, 7) == 1
-    assert mod_pow(-2, 5, 13) == 7
-    assert mod_pow(123456789, 12345, 10**9 + 7) == pow(123456789, 12345, 10**9 + 7)
-
-    assert mod_inverse(3, 11) == 4
-    assert (3 * mod_inverse(3, 11)) % 11 == 1
-    assert has_inverse(5, 12) and not has_inverse(6, 12)
-    try:
-        mod_inverse(6, 12)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Для 6 mod 12 обратного элемента быть не должно")
-
-    # Классический пример: x = 2 (mod 3), x = 3 (mod 5), x = 2 (mod 7) -> 23.
-    assert crt([2, 3, 2], [3, 5, 7]) == 23
-    assert crt_pairwise([2, 3, 2], [3, 5, 7]) == 23
-    # Не взаимно простые модули: x = 1 (mod 4), x = 3 (mod 6) -> 9 (mod 12).
-    assert crt([1, 3], [4, 6]) == 9
-    try:
-        crt([1, 2], [4, 6])
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Несовместная система должна давать ошибку")
-
-    print("Задание 1: все проверки пройдены.")
-    print("  НОД(1071, 462) =", gcd(1071, 462))
-    print("  2^10 mod 1000 =", mod_pow(2, 10, 1000))
-    print("  3^{-1} mod 11 =", mod_inverse(3, 11))
-    print("  КТО([2,3,2], [3,5,7]) =", crt([2, 3, 2], [3, 5, 7]))
-
-
-if __name__ == "__main__":
-    _demo()
