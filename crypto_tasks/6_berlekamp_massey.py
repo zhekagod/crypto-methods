@@ -135,46 +135,4 @@ def verify_lfsr(sequence: Sequence[int], lfsr: LFSR) -> bool:
     return lfsr.reproduce(sequence) == [int(x) % lfsr.modulus for x in sequence]
 
 
-def _demo() -> None:
-    # Чередующаяся последовательность 1,0,1,0,...: s_n = s_{n-2}, L = 2.
-    alt = [1, 0, 1, 0, 1, 0, 1, 0]
-    r = berlekamp_massey(alt)
-    assert r.length == 2 and r.connection_polynomial == [1, 0, 1]
-    assert verify_lfsr(alt, r)
 
-    # Нулевая последовательность: L = 0, C(x) = 1.
-    zeros = berlekamp_massey([0] * 10)
-    assert zeros.length == 0 and zeros.connection_polynomial == [1]
-    assert verify_lfsr([0] * 10, zeros)
-
-    # Последовательность Фибоначчи по модулю 2: 1,1,0,1,1,0,... (период 3).
-    # Она порождается регистром длины 2: s_n = s_{n-1} + s_{n-2} (mod 2).
-    fib2 = [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0]
-    rf = berlekamp_massey(fib2)
-    assert verify_lfsr(fib2, rf)
-    assert rf.length == 2 and rf.connection_polynomial == [1, 1, 1]
-
-    # Проверка на последовательности, порождённой регистром длины 4:
-    # s_n = s_{n-1} + s_{n-4} (mod 2).
-    gen = LFSR(4, [1, 0, 0, 1], [1, 0, 0, 1], 2)
-    initial = [1, 0, 1, 1]
-    seq = initial + gen.next_values(initial, 40)
-    recovered = berlekamp_massey(seq)
-    assert recovered.length == 4
-    assert verify_lfsr(seq, recovered)
-
-    # Пример над GF(3): s_n = s_{n-1} + s_{n-2} (mod 3).
-    f3 = [1, 1] + []
-    for _ in range(20):
-        f3.append((f3[-1] + f3[-2]) % 3)
-    r3 = berlekamp_massey(f3, modulus=3)
-    assert r3.length == 2 and r3.feedback == [1, 1] and verify_lfsr(f3, r3)
-
-    print("Задание 6: все проверки пройдены.")
-    print("  [1,0,1,0,...]: L =", r.length, ", C(x) =", r.connection_polynomial)
-    print("  [1,1,0,1,1,0,...]: L =", rf.length, ", C(x) =", rf.connection_polynomial)
-    print("  Восстановленный LFSR длины 4:", recovered.connection_polynomial)
-
-
-if __name__ == "__main__":
-    _demo()

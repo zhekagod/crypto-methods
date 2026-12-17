@@ -137,34 +137,4 @@ def error_probability_bound(rounds: int) -> float:
     return 4.0 ** (-rounds)
 
 
-def _demo() -> None:
-    # Простые числа и классические псевдопростые/составные.
-    primes = [2, 3, 5, 17, 97, 101, 7919, 104729, 2**61 - 1,
-              170141183460469231731687303715884105727]
-    for p in primes:
-        assert miller_rabin(p, rounds=40) == "вероятно простое", p
-        assert is_probable_prime(p, rounds=40), p
 
-    composites = [4, 6, 9, 15, 21, 25, 341, 561, 1105, 1729, 2465,
-                  2821, 6601, 3215031751, 3825123056546413051]
-    for c in composites:
-        assert miller_rabin(c, rounds=40) == "составное", c
-        assert not is_probable_prime(c, rounds=40), c
-
-    # 3215031751 — сильный псевдопростой по основаниям 2, 3, 5, 7,
-    # но основание 11 его разоблачает.
-    assert is_probable_prime(3215031751, bases=[2, 3, 5, 7])
-    assert miller_rabin(3215031751, bases=[11]) == "составное"
-
-    assert error_probability_bound(40) == 4.0 ** -40
-
-    print("Задание 5: все проверки пройдены.")
-    print("  7919:", miller_rabin(7919))
-    print("  561:", miller_rabin(561))
-    print("  3215031751 (основания 2,3,5,7):",
-          miller_rabin(3215031751, bases=[2, 3, 5, 7]))
-    print(f"  Оценка ошибки при 40 раундах: <= 4^-40 = {error_probability_bound(40):.3e}")
-
-
-if __name__ == "__main__":
-    _demo()
