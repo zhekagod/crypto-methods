@@ -1,0 +1,47 @@
+{
+  "keystream_vectors": [
+    {
+      "key_ascii": "Key",
+      "length": 10,
+      "keystream_hex": "EB9F7781B734CA72A719"
+    },
+    {
+      "key_ascii": "Wiki",
+      "length": 6,
+      "keystream_hex": "6044DB6D41B7"
+    },
+    {
+      "key_ascii": "Secret",
+      "length": 6,
+      "keystream_hex": "04D46B053CA8"
+    }
+  ],
+  "demo_message_ascii": "RC4 symmetric stream cipher",
+  "demo_key_ascii": "Key",
+  "range_n_values": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    16,
+    100,
+    255,
+    256
+  ],
+  "range_draws": 2000,
+  "uniformity_max_n": 7,
+  "uniformity_seed_ascii": "range-seed",
+  "permutation_sizes": [
+    1,
+    2,
+    5,
+    16,
+    32,
+    100,
+    256
+  ],
+  "permutation_seed_prefix": "perm-seed-",
+  "deterministic_key_ascii": "Key",
+  "deterministic_permutation_size": 10
+}

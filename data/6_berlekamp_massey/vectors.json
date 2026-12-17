@@ -1,0 +1,135 @@
+{
+  "alternating": {
+    "sequence": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "length": 2,
+    "connection_polynomial": [
+      1,
+      0,
+      1
+    ],
+    "feedback": [
+      0,
+      1
+    ]
+  },
+  "zeros": {
+    "sequence": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "length": 0,
+    "connection_polynomial": [
+      1
+    ],
+    "feedback": []
+  },
+  "fibonacci_mod2": {
+    "sequence": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "length": 2,
+    "connection_polynomial": [
+      1,
+      1,
+      1
+    ],
+    "feedback": [
+      1,
+      1
+    ]
+  },
+  "lfsr_mod2": {
+    "length": 4,
+    "connection_polynomial": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "feedback": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "modulus": 2,
+    "initial": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "extend": 40
+  },
+  "fibonacci_mod3": {
+    "seed": [
+      1,
+      1
+    ],
+    "extend": 20,
+    "sequence": [
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0,
+      2,
+      2
+    ],
+    "length": 2,
+    "connection_polynomial": [
+      1,
+      2,
+      2
+    ],
+    "feedback": [
+      1,
+      1
+    ],
+    "modulus": 3
+  }
+}
